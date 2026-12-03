@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="description" content="Your store, shifts and daily work in one place." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RosterFlow" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>RosterFlow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="loginPage" class="login-page">
+      <form id="loginForm" class="login-card">
+        <span class="brand-mark">R</span><p class="eyebrow">Welcome to RosterFlow</p><h1>Your team.<br>Your day.</h1>
+        <p>Open the manager workspace or your teammate account.</p>
+        <label for="loginProfile">Demo account</label><select id="loginProfile"></select>
+        <button type="submit" class="primary-button">Continue to demo</button>
+        <p class="muted">Demo login only. No password is needed. Secure accounts will be connected to the shared backend.</p>
+      </form>
+    </section>
+    <div class="app-shell hidden" id="workspace">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <div>
+            <strong>RosterFlow</strong>
+            <span>Your stores. Your team.</span>
+          </div>
+        </div>
+
+        <div class="role-panel">
+          <label for="activeUser">Demo account</label>
+          <select id="activeUser"></select>
+          <div id="roleBadge" class="role-badge"></div><button id="logout" class="secondary-button">Sign out</button>
+        </div>
+
+        <div class="role-panel">
+          <label for="activeStore">Store</label>
+          <select id="activeStore"></select>
+          <span id="storeHours" class="store-hours"></span>
+        </div>
+        <nav class="nav-list" aria-label="Views">
+          <button class="nav-item active" data-view="dashboard">
+            <span aria-hidden="true">⌂</span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-view="unavailability">
+            <span aria-hidden="true">◷</span>
+            Unavailability
+          </button>
+          <button class="nav-item" data-view="roster">
+            <span aria-hidden="true">▦</span>
+            Roster
+          </button>
+          <button class="nav-item manager-only" data-view="team">
+            <span aria-hidden="true">◉</span>
+            Overview
+          </button>
+          <button class="nav-item" data-view="tasks"><span aria-hidden="true">✓</span> Daily tasks</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <strong id="periodLabel">This week</strong>
+          <span id="coverageHint">Coverage is calculated from saved shifts.</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="period-controls">
+            <button class="icon-button" id="previousPeriod" title="Previous period" aria-label="Previous period">‹</button>
+            <div class="segmented" aria-label="Roster period">
+              <button class="segment active" data-period="week">Week</button>
+              <button class="segment" data-period="month">Month</button>
+            </div>
+            <button class="icon-button" id="nextPeriod" title="Next period" aria-label="Next period">›</button>
+          </div>
+        </header>
+
+        <div class="demo-banner">Development preview · Sample profiles · Saved on this device only</div>
+        <details class="install-card" id="installCard">
+          <summary>Install RosterFlow on your phone</summary>
+          <p>On iPhone: open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown.</p>
+          <p>On Android: open your browser menu and choose Install app or Add to Home screen.</p>
+          <button class="primary-button hidden" id="installApp" type="button">Install app</button>
+          <p id="installStatus" role="status">Phone installation will be available when the app is served over HTTPS. Local development works on localhost.</p>
+        </details>
+        <section id="dashboardView" class="view active"></section>
+        <section id="unavailabilityView" class="view"></section>
+        <section id="rosterView" class="view"></section>
+        <section id="teamView" class="view"></section><section id="tasksView" class="view"></section>
+      </main>
+    </div>
+
+    <p id="rosterNotice" class="roster-notice" role="status" aria-live="polite"></p>
+    <dialog id="dayDialog" aria-labelledby="dayTitle">
+      <form id="dayForm">
+        <div class="toolbar"><div><p class="eyebrow">Day roster</p><h2 id="dayTitle"></h2></div><button id="closeDay" type="button" class="icon-button" aria-label="Close day editor">×</button></div>
+        <div class="field"><label for="dayStore">Store for this day</label><select id="dayStore"></select></div>
+        <p id="dayHours" class="muted"></p>
+        <div class="button-row day-presets"><button id="fullDayPreset" type="button" class="secondary-button">One full-day shift</button><button id="splitDayPreset" type="button" class="secondary-button">Split morning / afternoon</button><button id="copyPreviousDay" type="button" class="secondary-button">Copy previous day</button></div>
+        <div id="dayStaffingWarning" class="alert-box hidden" role="status"></div><div id="dayRows"></div>
+        <button id="addDayShift" type="button" class="secondary-button">Add another shift</button>
+        <p id="dayError" class="form-error" role="alert"></p>
+        <section id="dayUnavailable"></section>
+        <div class="dialog-actions"><button id="cancelDay" type="button" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Save day roster</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="toolbar"><h2 id="detailTitle"></h2><button type="button" class="icon-button" id="closeDetail" aria-label="Close details">×</button></div><div id="detailBody"></div></dialog>
+    <script src="app.js"></script>
+    <script src="features.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

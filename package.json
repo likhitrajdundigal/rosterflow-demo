@@ -1,0 +1,12 @@
+{
+  "name": "rosterflow-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Four-store roster, team hours and photo task demo",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node --check app.js && node --check features.js && node --check pwa.js && node --check sw.js && node --check scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "python3 -m http.server 5173 --bind 127.0.0.1"
+  }
+}
