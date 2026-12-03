@@ -12,7 +12,7 @@ function renderMobileCalendar(shifts) {
     <div class="phone-calendar-grid">
       ${['M','T','W','T','F','S','S'].map((day,index)=>`<span class="phone-weekday ${index>4?'weekend':''}" aria-hidden="true">${day}</span>`).join('')}
       ${'<span aria-hidden="true"></span>'.repeat(offset)}
-      ${days.map(day=>{const date=isoDate(day);const count=shifts.filter(shift=>shift.date===date).length;return `<button type="button" data-mobile-date="${date}" aria-label="${new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(day)}, ${count} ${count===1?'shift':'shifts'}" aria-pressed="${mobileSelectedDate===date}" class="phone-date ${mobileSelectedDate===date?'selected':''} ${isoDate(new Date())===date?'today':''} ${day.getDay()===0 || day.getDay()===6?'weekend':''}"><strong>${day.getDate()}</strong><span>${count ? count+' '+(count===1?'shift':'shifts') : '—'}</span></button>`;}).join('')}
+      ${days.map(day=>{const date=isoDate(day);const count=shifts.filter(shift=>shift.date===date).length;return `<button type="button" data-mobile-date="${date}" aria-label="${new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long'}).format(day)}, ${count} ${count===1?'shift':'shifts'}" aria-pressed="${mobileSelectedDate===date}" class="phone-date ${mobileSelectedDate===date?'selected':''} ${isoDate(new Date())===date?'today':''} ${day.getDay()===0 || day.getDay()===6?'weekend':''}"><strong>${day.getDate()}</strong><span>${count || '—'}</span></button>`;}).join('')}
     </div><p class="phone-date-hint">Tap a day to see shifts${isManager() ? ', then tap its date below to edit.' : '.'}</p>
   </section>`;
 }
