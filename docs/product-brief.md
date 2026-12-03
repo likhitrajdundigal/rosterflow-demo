@@ -179,3 +179,10 @@ New manager-created tasks now go into the selected teammate's optional section, 
 Assigned optional tasks can be completed by their assignee with photo proof, adding 5 bonus points. Unfinished optional jobs never reduce core scores. Existing completed historical custom records retain their prior classification; unfinished upcoming custom occurrences follow their rule's optional setting (optional by default).
 
 Verified the Buy drinks example in Staff 1's optional checklist, description/time display, absence from Staff 2's view, assigned-user completion eligibility, no negative score impact and +5 completion scoring. Temporary test job and roster were removed.
+
+
+## Phone usability update
+
+Compact phone header with an Account menu replaces the large always-visible profile panel. Bottom tabs give quick access to Home, Time off, Roster, Team (manager) and Tasks, with safe-area spacing and active-tab labels. The roster's compact month/week picker shows one selected day's shifts; Today returns to the current period. Staff overview tables become profile cards on small screens. Dialogs fill the phone screen, keep headers/close controls visible, and use larger form controls and sticky save actions. Task All/To do/Done filters preserve the full day's completion totals, and a Today shortcut resets the task date. Unavailable-time forms default to today's date.
+
+Checked phone layouts at 390 px and 320 px, with no horizontal document overflow, day selection and shift dialog, staff profile access, account switching, four-tab teammate navigation and required task filter results. Phone emulation does not replace testing on physical iOS/Android devices.

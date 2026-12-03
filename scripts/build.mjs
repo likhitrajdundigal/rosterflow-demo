@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-const files = ['index.html', 'styles.css', 'app.js', 'features.js', 'pwa.js', 'sw.js', 'manifest.webmanifest'];
+const files = ['index.html', 'styles.css', 'app.js', 'features.js', 'pwa.js', 'mobile.js', 'sw.js', 'manifest.webmanifest'];
 for (const file of files) await copyFile(path.join(root, file), path.join(output, file));
 await cp(path.join(root, 'icons'), path.join(output, 'icons'), { recursive: true });
 await writeFile(path.join(output, '.nojekyll'), '');

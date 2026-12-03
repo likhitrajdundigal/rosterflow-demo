@@ -166,6 +166,7 @@ function render() {
   renderTeam();
   if (typeof renderTasks === "function") renderTasks();
   bindCalendarDates();
+  if (typeof updateMobileLayout === "function") updateMobileLayout();
 }
 
 function renderUnavailability() {
@@ -176,7 +177,7 @@ function renderUnavailability() {
         <h2>When can’t you work?</h2>
         <p class="muted">You are available by default. Only add times you can’t work, at any store.</p>
         <form id="unavailabilityForm" class="form-grid">
-          <div class="field full"><label for="unavailabilityDate">Date</label><input id="unavailabilityDate" type="date" required value="${isoDate(getPeriodStart())}" /></div>
+          <div class="field full"><label for="unavailabilityDate">Date</label><input id="unavailabilityDate" type="date" required value="${isoDate(new Date())}" /></div>
           <label class="check-field full"><input id="unavailabilityAllDay" type="checkbox" checked /> Unavailable all day</label>
           <div class="field"><label for="unavailabilityStart">From</label><input id="unavailabilityStart" type="time" required value="09:00" disabled /></div>
           <div class="field"><label for="unavailabilityEnd">Until</label><input id="unavailabilityEnd" type="time" required value="17:00" disabled /></div>
@@ -231,6 +232,7 @@ function renderRoster() {
       </div>
       <div class="calendar-legend"><span class="chip">${shifts.length} shifts</span><span class="chip">${activeStore().name}</span><span class="muted">${isManager() ? 'Unavailable time is checked across all stores.' : 'Ask your manager about changes to your shifts.'}</span></div>
       ${isManager() && staffingWarnings(shifts).length ? `<div class="alert-box">Duplicate staffing alert: ${staffingWarnings(shifts).length} overlapping assignment(s) at the same store. Open the relevant date to review.</div>` : ''}
+      ${typeof renderMobileCalendar === 'function' ? renderMobileCalendar(shifts) : ''}
       ${renderScheduleGrid(shifts)}
     </section>`;
   document.querySelector('#publishRoster')?.addEventListener('click', publishRoster);
@@ -350,7 +352,7 @@ function renderScheduleGrid(shifts) {
   const html = days.map(day => {
     const date = isoDate(day);
     const dayShifts = shifts.filter(shift => shift.date === date).sort((a,b) => a.storeId.localeCompare(b.storeId) || a.start.localeCompare(b.start));
-    return `<div class="day-column ${day.getDay() === 0 || day.getDay() === 6 ? 'weekend-day' : 'weekday-day'} ${date === isoDate(new Date()) ? 'is-today' : ''}">
+    return `<div data-roster-day="${date}" class="day-column ${day.getDay() === 0 || day.getDay() === 6 ? 'weekend-day' : 'weekday-day'} ${date === isoDate(new Date()) ? 'is-today' : ''}">
       ${isManager() ? `<button class="day-header date-button" data-edit-date="${date}" aria-label="Edit roster for ${date}"><strong>${day.getDate()}</strong><span>${DAY_NAMES[day.getDay()]}</span></button>` : `<div class="day-header"><strong>${day.getDate()}</strong><span>${DAY_NAMES[day.getDay()]}</span></div>`}
       <p class="hours-label">${openingHours(day).map(formatTime).join('–')}</p>
       ${dayShifts.length ? dayShifts.map(renderShiftCard).join('') : '<div class="empty-day">No shifts assigned</div>'}

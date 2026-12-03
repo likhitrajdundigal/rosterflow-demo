@@ -4,6 +4,7 @@ const TASK_ORDER = [0, 4, 3, 2, 5, 1];
 const OPTIONAL_TASKS = ['Throw out bins', 'Clear cardboard', 'Fill and organise cupboard'];
 const OPTIONAL_BONUS = 5;
 let taskDate = isoDate(new Date());
+let taskFilter = 'all';
 let overviewStore = state.activeStoreId === 'all' ? '' : state.activeStoreId;
 let hourSelection = new Set();
 let hoursUser = '';
@@ -268,15 +269,17 @@ function renderHourDays() {
 
 function renderTasks() {
   const host=document.querySelector('#tasksView');
-  const own=tasksFor(isManager() ? '' : currentUser().id,state.activeStoreId,false).filter(task=>!task.optional && task.date===taskDate).sort((a,b)=>a.due.localeCompare(b.due));
+  const assigned=tasksFor(isManager() ? '' : currentUser().id,state.activeStoreId,false).filter(task=>!task.optional && task.date===taskDate).sort((a,b)=>a.due.localeCompare(b.due));
+  const own=assigned.filter(task=>taskFilter==='all' || (taskFilter==='done' ? taskStatus(task)==='done' : taskStatus(task)!=='done'));
   const optional=state.tasks.filter(task=>task.optional && task.date===taskDate && (state.activeStoreId==='all' || task.storeId===state.activeStoreId) && (isManager() || task.userId===currentUser().id || !task.userId && !task.customRuleId && state.shifts.some(shift=>shift.userId===currentUser().id && shift.date===taskDate && shift.storeId===task.storeId)));
   const incoming=state.tasks.filter(task=>task.transferTo===currentUser().id && task.date===taskDate && taskStatus(task)==='pending');
   const today=isoDate(new Date());
   const todayShifts=state.shifts.filter(shift=>shift.userId===currentUser().id && shift.date===today);
   const active=state.attendance.find(entry=>entry.userId===currentUser().id && !entry.end);
-  host.innerHTML=`<section class="card"><div class="toolbar"><div><p class="eyebrow">Daily routine</p><h2>${isManager() ? 'Team daily checklist' : 'My daily checklist'}</h2><p class="muted">Your six daily tasks are split evenly between the people working, with morning displays and afternoon restocking and floor cleaning. Finish each task with a photo.</p></div>${isManager() ? '<button class="primary-button" id="createTask">Create task</button>' : ''}<div class="field"><label for="taskDate">Task date</label><input id="taskDate" type="date" value="${taskDate}" /></div></div>
+  host.innerHTML=`<section class="card"><div class="toolbar"><div><p class="eyebrow">Daily routine</p><h2>${isManager() ? 'Team daily checklist' : 'My daily checklist'}</h2><p class="muted">Your six daily tasks are split evenly between the people working, with morning displays and afternoon restocking and floor cleaning. Finish each task with a photo.</p></div>${isManager() ? '<button class="primary-button" id="createTask">Create task</button>' : ''}<div class="field"><label for="taskDate">Task date</label><div class="task-date-controls"><input id="taskDate" type="date" value="${taskDate}" /><button type="button" class="secondary-button" id="tasksToday">Today</button></div></div></div>
     ${todayShifts.length ? `<div class="clock-panel"><span>${active ? `Clocked in at ${formatTime(active.start)}` : 'Record your shift attendance today'}</span><button class="secondary-button" id="clockToggle">${active ? 'Clock out' : 'Clock in'}</button></div>` : ''}
-    <div class="progress-summary"><strong>${own.filter(task=>taskStatus(task)==='done').length}/${own.length} complete</strong><progress max="${own.length || 1}" value="${own.filter(task=>taskStatus(task)==='done').length}"></progress></div>
+    <div class="progress-summary"><strong>${assigned.filter(task=>taskStatus(task)==='done').length}/${assigned.length} complete</strong><progress max="${assigned.length || 1}" value="${assigned.filter(task=>taskStatus(task)==='done').length}"></progress></div>
+    <div class="task-filters" aria-label="Filter required tasks">${[['all','All',assigned.length],['unfinished','To do',assigned.filter(task=>taskStatus(task)!=='done').length],['done','Done',assigned.filter(task=>taskStatus(task)==='done').length]].map(([value,label,count])=>`<button type="button" class="secondary-button ${taskFilter===value?'selected':''}" data-task-filter="${value}" aria-pressed="${taskFilter===value}">${label} <span>${count}</span></button>`).join('')}</div>
     ${incoming.length ? `<section class="transfer-panel"><h3>Task transfer requests</h3>${incoming.map(task=>`<p>${escapeHtml(task.title)} from ${escapeHtml(state.users.find(user=>user.id===task.userId).name)} <button class="secondary-button" data-accept-task="${task.id}">Accept</button> <button class="secondary-button" data-decline-task="${task.id}">Decline</button></p>`).join('')}</section>` : ''}
     <div class="task-grid">${own.length ? own.map(task=>{
       const status=taskStatus(task); const user=state.users.find(user=>user.id===task.userId);
@@ -288,8 +291,10 @@ function renderTasks() {
       ${isManager() && (status === 'pending' || status === 'unassigned' && !dayIsClosed(task.date,task.storeId)) ? `<button class="secondary-button" data-assign-task="${task.id}">Pass / assign task</button>` : ''}
       ${status==='pending' && task.date === today && task.userId===currentUser().id ? `<div class="button-row"><button class="primary-button" data-complete-task="${task.id}">Finished · take photo</button>${!task.transferTo ? `<button class="secondary-button" data-transfer-task="${task.id}">Request help</button>` : '<span class="chip">Transfer requested</span>'}</div>` : ''}
       </article>`;
-    }).join('') : '<div class="empty-state">No assigned tasks for this date and store. Tasks will appear when shifts are saved in the roster.</div>'}</div>
+    }).join('') : '<div class="empty-state">No tasks match this view. Choose All or another date to check assignments.</div>'}</div>
     <section class="optional-section"><h3>Optional extra effort · +5 points each</h3><p class="muted">Pick up a job if it needs doing. Shared jobs can be picked up by the store’s team. Manager-created jobs are shown to their assigned teammate. Leaving optional work undone never lowers anyone’s score.</p><div class="task-grid">${optional.length ? optional.map(task => `<article class="task-tile optional-tile ${task.status === 'done' ? 'done' : ''}"><div class="toolbar"><span class="chip">${task.status === 'done' ? 'Done · +5 points' : 'Optional · +5 points'}</span><span class="muted">${STORES.find(store=>store.id===task.storeId).name}</span></div><h3>${escapeHtml(task.title)}</h3>${task.description ? `<p class="task-description">${escapeHtml(task.description)}</p>` : ''}<p>${task.userId ? (task.status === 'done' ? 'Finished by ' : 'Assigned to ')+escapeHtml(state.users.find(user=>user.id===task.userId)?.name || '') : task.customRuleId ? 'Unassigned · manager to assign' : 'Anyone rostered here can do this job.'}${task.customRuleId ? ' · by '+formatTime(task.due) : ''}</p>${isManager() && task.customRuleId && task.status !== 'done' && !dayIsClosed(task.date,task.storeId) ? `<button class="secondary-button" data-assign-task="${task.id}">Assign / change teammate</button>` : ''}${canCompleteTask(task) ? `<button class="primary-button" data-complete-task="${task.id}">Finished · take photo</button>` : task.status === 'done' && task.photoKey ? `<button class="secondary-button" data-photo="${task.id}">View completion photo</button>` : `<span class="muted">${task.status === 'done' ? 'Sample completion' : 'No penalty if not needed'}</span>`}</article>`).join('') : '<p class="muted">Optional jobs appear when this store has staff rostered.</p>'}</div></section>${isManager() ? renderCustomRules() : ''}</section>`;
+  document.querySelectorAll('[data-task-filter]').forEach(button=>button.onclick=()=>{taskFilter=button.dataset.taskFilter;renderTasks();});
+  document.querySelector('#tasksToday').onclick=()=>{taskDate=isoDate(new Date());taskFilter='all';renderTasks();};
   document.querySelector('#createTask')?.addEventListener('click', openCreateTask);
   document.querySelector('#taskDate').onchange=event=>{taskDate=event.target.value;renderTasks();};
   document.querySelector('#clockToggle')?.addEventListener('click',()=>{

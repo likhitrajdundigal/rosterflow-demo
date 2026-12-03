@@ -1,5 +1,5 @@
-const CACHE = 'rosterflow-shell-v8';
-const SHELL = ['./', './index.html', './styles.css', './app.js?v=7', './features.js?v=7', './pwa.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'rosterflow-shell-v9';
+const SHELL = ['./', './index.html', './styles.css?v=8', './app.js?v=8', './features.js?v=8', './pwa.js', './mobile.js?v=8', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

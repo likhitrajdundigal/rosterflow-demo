@@ -10,7 +10,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>RosterFlow</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <section id="loginPage" class="login-page">
@@ -32,13 +32,25 @@
           </div>
         </div>
 
-        <div class="role-panel">
+        <div class="account-menu">
+          <button id="accountToggle" class="secondary-button mobile-only" type="button" aria-expanded="false" aria-controls="accountControls">Account</button>
+          <div class="account-controls" id="accountControls">
+          <div class="role-panel">
           <label for="activeUser">Demo account</label>
           <select id="activeUser"></select>
           <div id="roleBadge" class="role-badge"></div><button id="logout" class="secondary-button">Sign out</button>
         </div>
 
-        <div class="role-panel">
+        <details class="install-card" id="installCard">
+          <summary>Install RosterFlow on your phone</summary>
+          <p>On iPhone: open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown.</p>
+          <p>On Android: open your browser menu and choose Install app or Add to Home screen.</p>
+          <button class="primary-button hidden" id="installApp" type="button">Install app</button>
+          <p id="installStatus" role="status">Phone installation will be available when the app is served over HTTPS. Local development works on localhost.</p>
+        </details>
+          </div>
+        </div>
+        <div class="role-panel store-panel">
           <label for="activeStore">Store</label>
           <select id="activeStore"></select>
           <span id="storeHours" class="store-hours"></span>
@@ -46,21 +58,21 @@
         <nav class="nav-list" aria-label="Views">
           <button class="nav-item active" data-view="dashboard">
             <span aria-hidden="true">⌂</span>
-            Dashboard
+            <span class="nav-label">Dashboard</span><span class="nav-short">Home</span>
           </button>
           <button class="nav-item" data-view="unavailability">
             <span aria-hidden="true">◷</span>
-            Unavailability
+            <span class="nav-label">Unavailability</span><span class="nav-short">Time off</span>
           </button>
           <button class="nav-item" data-view="roster">
             <span aria-hidden="true">▦</span>
-            Roster
+            <span class="nav-label">Roster</span><span class="nav-short">Roster</span>
           </button>
           <button class="nav-item manager-only" data-view="team">
             <span aria-hidden="true">◉</span>
-            Overview
+            <span class="nav-label">Overview</span><span class="nav-short">Team</span>
           </button>
-          <button class="nav-item" data-view="tasks"><span aria-hidden="true">✓</span> Daily tasks</button>
+          <button class="nav-item" data-view="tasks"><span aria-hidden="true">✓</span><span class="nav-label">Daily tasks</span><span class="nav-short">Tasks</span></button>
         </nav>
 
         <div class="sidebar-note">
@@ -85,14 +97,7 @@
           </div>
         </header>
 
-        <div class="demo-banner">Development preview · Sample profiles · Saved on this device only</div>
-        <details class="install-card" id="installCard">
-          <summary>Install RosterFlow on your phone</summary>
-          <p>On iPhone: open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown.</p>
-          <p>On Android: open your browser menu and choose Install app or Add to Home screen.</p>
-          <button class="primary-button hidden" id="installApp" type="button">Install app</button>
-          <p id="installStatus" role="status">Phone installation will be available when the app is served over HTTPS. Local development works on localhost.</p>
-        </details>
+        <div class="demo-banner">Demo preview · Data stays on this device</div>
         <section id="dashboardView" class="view active"></section>
         <section id="unavailabilityView" class="view"></section>
         <section id="rosterView" class="view"></section>
@@ -116,8 +121,9 @@
     </dialog>
 
     <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="toolbar"><h2 id="detailTitle"></h2><button type="button" class="icon-button" id="closeDetail" aria-label="Close details">×</button></div><div id="detailBody"></div></dialog>
-    <script src="app.js?v=7"></script>
-    <script src="features.js?v=7"></script>
+    <script src="app.js?v=8"></script>
+    <script src="features.js?v=8"></script>
+    <script src="mobile.js?v=8"></script>
     <script src="pwa.js"></script>
   </body>
 </html>
