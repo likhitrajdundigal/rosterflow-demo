@@ -17,10 +17,10 @@ const seedState = {
   periodStart: startOfMonth(new Date()).toISOString(),
   users: [
     { id: "u1", name: "Manager", role: "manager", position: "Store Manager" },
-    { id: "u2", name: "Liam Carter", role: "employee", position: "Teammate" },
-    { id: "u3", name: "Ava Chen", role: "employee", position: "Shift Lead" },
-    { id: "u4", name: "Noah Williams", role: "employee", position: "Teammate" },
-    { id: "u5", name: "Sofia Patel", role: "employee", position: "Teammate" }
+    { id: "u2", name: "Staff 1", role: "employee", position: "Teammate" },
+    { id: "u3", name: "Staff 2", role: "employee", position: "Shift Lead" },
+    { id: "u4", name: "Staff 3", role: "employee", position: "Teammate" },
+    { id: "u5", name: "Staff 4", role: "employee", position: "Teammate" }
   ],
   unavailability: [],
   shifts: [

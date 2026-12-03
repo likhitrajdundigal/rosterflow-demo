@@ -149,7 +149,7 @@ Theme: black and yellow with responsive calendar/list layouts and keyboard-acces
 - Duplicate staffing in the same store is warned about in the day editor and overview and requires confirmation on save/publish. A person's simultaneous assignments across stores remain blocked.
 - Roster page includes a store selector beside Publish roster, weekday/weekend header colours, am/pm labels and time selectors, full-day/split-day presets and copy-previous-day.
 
-Validation: JavaScript syntax checks; generated sample data is idempotent with no overlapping assignments for a person; score deduction and time-format checks; browser checks of demo login, store selection, November profile/history, selected-date hours (69 sample hours for Liam at Keperra), manager roster assignment, six auto-created tasks, photo save/view, redo request and duplicate staffing warning. Temporary test shifts and task outcomes were removed afterward.
+Validation: JavaScript syntax checks; generated sample data is idempotent with no overlapping assignments for a person; score deduction and time-format checks; browser checks of demo login, store selection, November profile/history, selected-date hours (69 sample hours for Staff 1 at Keperra), manager roster assignment, six auto-created tasks, photo save/view, redo request and duplicate staffing warning. Temporary test shifts and task outcomes were removed afterward.
 
 
 ## Timed daily tasks and optional rewards
@@ -178,4 +178,4 @@ New manager-created tasks now go into the selected teammate's optional section, 
 
 Assigned optional tasks can be completed by their assignee with photo proof, adding 5 bonus points. Unfinished optional jobs never reduce core scores. Existing completed historical custom records retain their prior classification; unfinished upcoming custom occurrences follow their rule's optional setting (optional by default).
 
-Verified the Buy drinks example in Liam's optional checklist, description/time display, absence from Ava's view, assigned-user completion eligibility, no negative score impact and +5 completion scoring. Temporary test job and roster were removed.
+Verified the Buy drinks example in Staff 1's optional checklist, description/time display, absence from Staff 2's view, assigned-user completion eligibility, no negative score impact and +5 completion scoring. Temporary test job and roster were removed.

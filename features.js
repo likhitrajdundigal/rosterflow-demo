@@ -128,6 +128,11 @@ function notify(message) {
 
 function seedDemoHistory() {
   state.users.find(user => user.id === 'u1').name = 'Manager';
+  // Apply generic labels to existing browser data as well as fresh demo accounts.
+  let staffNumber = 0;
+  state.users.forEach(user => {
+    if (user.role === 'employee') user.name = `Staff ${++staffNumber}`;
+  });
   state.tasks ||= [];
   state.attendance ||= [];
   if (state.demoHistoryVersion === 1) return;
