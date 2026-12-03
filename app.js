@@ -170,7 +170,7 @@ function render() {
 }
 
 function renderUnavailability() {
-  const entries = visibleUnavailability();
+  const entries = isManager() ? state.unavailability : state.unavailability.filter(entry => entry.userId === currentUser().id);
   els.unavailabilityView.innerHTML = `
     <div class="grid two-column">
       ${!isManager() ? `<section class="card">
@@ -187,7 +187,7 @@ function renderUnavailability() {
         </form>
       </section>` : ''}
       <section class="card"><div class="toolbar"><h2>${isManager() ? 'Team unavailability' : 'My unavailable times'}</h2><span class="chip">${entries.length} blocks</span></div>
-        <p class="muted">Times outside these blocks are available for rostering.</p>
+        <p class="muted">Saved times across all dates. Times outside these blocks are available for rostering.</p>
         ${renderUnavailabilityCards(entries, true)}
       </section>
     </div>`;
